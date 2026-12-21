@@ -27,5 +27,4 @@ An end-to-end multimodal video screening and child-safe streaming application bu
 
 - Keep `.env`, `.env.*`, `*.pem`, `runs/`, `sample_videos/`, raw `.mp4` masters, and model weights out of Git using `.gitignore`.
 - Use `.env.example` for environment variable names only.
-- Rotate AWS IAM and RDS credentials after demonstrations and restrict security group ingress rules (such as port `8501`) as needed.<img width="1366" height="572" alt="kidsafe" src="https://github.com/user-attachments/assets/63e58eb9-5408-4f3f-b956-3ddee8c7e6c5" />
-<img width="1366" height="572" alt="kidsafe" src="https://github.com/user-attachments/assets/1624e1b5-e868-4ca8-a017-4ebe4fb4067a" />
+- Rotate AWS IAM and RDS credentials after demonstrations and restrict security group ingress rules (such as port `8501`) as needed
