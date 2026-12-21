@@ -1,5 +1,15 @@
 # CENSORFLIX — Cloud-Deployed Multimodal AI Auto-Censor Screening & Kids-Safe Playback Pipeline (AWS S3 & EC2)
 
+![Python](https://img.shields.io/badge/Python-3.12-blue)
+![PyTorch](https://img.shields.io/badge/PyTorch-Deep%20Learning-ee4c2c)
+![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-ff4b4b)
+![AWS EC2](https://img.shields.io/badge/AWS-EC2-ff9900)
+![AWS S3](https://img.shields.io/badge/AWS-S3-569a31)
+![AWS RDS](https://img.shields.io/badge/AWS-RDS-527fff)
+![Whisper](https://img.shields.io/badge/Audio-Whisper-0f766e)
+![OpenCV](https://img.shields.io/badge/Vision-OpenCV%20%7C%20CLIP%20%7C%20NudeNet-334155)
+![FFmpeg](https://img.shields.io/badge/Video-FFmpeg-007808)
+
 An end-to-end multimodal video screening and child-safe streaming application built with **Python**, **PyTorch**, **Streamlit**, and **AWS**. CENSORFLIX analyzes films across audio and visual modalities to flag sensitive segments, generate structured moderation manifests, play blurred/muted Kids-Safe streams, and export certification summaries.
 <img width="1366" height="572" alt="kidsafe" src="https://github.com/user-attachments/assets/4dbd576c-032f-44d0-a19c-53ea4543ed24" />
 
