@@ -35,16 +35,22 @@ Rather than training a single model from scratch, CENSORFLIX combines specialize
 
 ---
 
-## Architecture & Pipeline
+## Architecture & Core Pipeline
 
-- **Audio & Speech Moderation:** Whisper-based transcription and toxicity/profanity checks.
-- **Frame & Scene Processing:** FFmpeg and OpenCV (plus scene/frame extraction) to isolate candidate windows.
-- **Visual Detection & Scoring:** CLIP and NudeNet signals combined into severity scores.
-- **Structured Outputs:** `cut_list.json`, `playback_manifest.json`, and `kids_safe_blurred_h264.mp4` artifacts per title.
-- **Streamlit Interface:**
-  - **Auto-Censor Editor:** Review flagged windows and mute/blur/skip rules.
-  - **Kids-Safe Viewer:** Browser playback of softened, child-appropriate video.
-  - **Certificate View:** Audit trail and rating verdict summary.
+1. **Ingest & Register (`boto3`, `pymysql`):** Upload/reference raw video files in AWS S3 (`ap-south-1`) and upsert movie metadata (`movie_id`, title, language, duration, S3 bucket/key, status) in MySQL / AWS RDS.
+2. **Preprocess (`ffmpeg`, `cv2`, `PySceneDetect`):**
+   - Extract a **16 kHz mono WAV** (`pcm_s16le`) audio track for Whisper via FFmpeg.
+   - Detect shot/scene boundaries using PySceneDetect (`ContentDetector` / `SceneManager`).
+   - Sample JPEG frames at 1.0–2.0 FPS using OpenCV (`cv2`).
+3. **Detect & Score (`PyTorch`):** Run Whisper + toxicity scoring on audio and CLIP, NudeNet, and YOLOv8 on sampled frames, then fuse signals into severity scores.
+4. **Manifest & Render:** Export `cut_list.json` and playback manifests (e.g., `playback_manifest.json`) to decouple AI detection from editing, then render `kids_safe_blurred_h264.mp4` with muted, blurred, or skipped segments.
+5. **Interactive Review (`Streamlit`):**
+   - **Auto-Censor Editor:** Inspect flagged timestamps and mute/blur/skip rules.
+   - **Kids-Safe Viewer:** Play softened, child-appropriate video directly in the browser.
+   - **Certificate View:** Review the audit trail and rating verdict summary.
+
+---
+---
 
 ## Engineering Boundaries (Stage 1 vs. Stage 2)
 
