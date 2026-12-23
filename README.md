@@ -57,6 +57,22 @@ Rather than training a single model from scratch, CENSORFLIX combines specialize
 - **Stage 1 (Active / Demo-Verified):** Local multimodal artifacts, editor inspection, Kids-Safe playback, and certification summaries across three validated titles (`spiderman`, `war_man`, `ex_girlfriend`) on EC2.
 - **Stage 2 (Planned / Post-Demo):** Live AWS S3 listing/sync, RDS reads, and LangChain launch triggers—held back during evaluation until credentials are rotated onto an IAM role and AWS Secrets Manager.
 
+  ## LangChain & Orchestration Layer
+
+In **CENSORFLIX**, **LangChain** provides the integration and orchestration boundary for multi-step moderation workflows—separating model/tool wiring from deterministic media rendering:
+
+- **Integration Role:** Standardizes prompt schemas, structured output parsing, and tool interfaces so speech signals (**Whisper** + toxicity scoring) and vision signals (**CLIP**, **NudeNet**, **YOLOv8**) can be reasoned about consistently.
+- **Orchestration Role:** Coordinates sequencing, shared state (`movie_id`, S3 keys, scene lists, flagged timestamps, and review status), retries, and cut-list revalidation before regenerating `kids_safe_blurred_h264.mp4` or certification summaries.
+- **Scope Boundary:** In the verified **Stage 1** demo, reviews run from precomputed artifacts and manifests (`spiderman`, `war_man`, `ex_girlfriend`). Live **Stage 2** LangChain/LangGraph triggers—paired with S3 sync and RDS reads—remain gated behind IAM roles and AWS Secrets Manager.
+
+### LangGraph State Checkpoints (Stage 2)
+
+In **Stage 2**, **LangGraph** state checkpoints persist intermediate workflow snapshots across nodes (`ingest` → `preprocess` → `audio/vision screening` → `manifest/revalidation` → `render`):
+
+- **Crash & Timeout Recovery:** Resumes multi-step screening from the last completed node instead of re-running heavy Whisper or vision passes.
+- **Reviewer Revalidation:** Preserves prior manifest snapshots when editors modify mute, blur, or skip rules in Streamlit before re-checking affected windows.
+- **Cloud Gating:** Remains planned/post-demo until live S3/RDS orchestration runs under IAM roles and AWS Secrets Manager (Stage 1 continues to use precomputed artifacts).
+
 ## Repository Safety & Local Artifacts
 
 - Keep `.env`, `.env.*`, `*.pem`, `runs/`, `sample_videos/`, raw `.mp4` masters, and model weights out of Git using `.gitignore`.
