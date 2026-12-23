@@ -11,11 +11,29 @@
 ![FFmpeg](https://img.shields.io/badge/Video-FFmpeg-007808)
 
 An end-to-end multimodal video screening and child-safe streaming application built with **Python**, **PyTorch**, **Streamlit**, and **AWS**. CENSORFLIX analyzes films across audio and visual modalities to flag sensitive segments, generate structured moderation manifests, play blurred/muted Kids-Safe streams, and export certification summaries.
+
 <img width="1366" height="572" alt="kidsafe" src="https://github.com/user-attachments/assets/4dbd576c-032f-44d0-a19c-53ea4543ed24" />
 
 <img width="1342" height="612" alt="certificate" src="https://github.com/user-attachments/assets/5afbd764-d888-4aa0-8148-d006d195272b" />
 
 <img width="1360" height="583" alt="score" src="https://github.com/user-attachments/assets/db650359-178e-4c50-a93c-fffbd2c62bfb" />
+
+
+
+
+## Pre-Trained & AI Models Used
+
+Rather than training a single model from scratch, CENSORFLIX combines specialized pre-trained models across speech, vision, and semantic understanding:
+
+| Model / Component | Type | Role in CENSORFLIX | How It Helps |
+| :--- | :--- | :--- | :--- |
+| **OpenAI Whisper** | Pre-trained ASR | Word-level / timestamped transcription of 16 kHz mono WAV audio | Converts dialogue into text so profanity/toxicity checks can map exact mute windows |
+| **Toxicity / Profanity NLP Layer** | Text policy scoring | Evaluates Whisper transcripts for offensive or age-restricted speech | Produces audio severity flags and mute intervals for `cut_list.json` |
+| **CLIP** | Vision-language model | Zero-shot image-to-text similarity scoring on sampled frames | Flags semantic/scene risks (action, weapons, suggestive context) without custom retraining |
+| **NudeNet** | Explicit/NSFW detector | Detects explicit/NSFW regions and confidence scores in frames | Reduces false positives from broad text prompts and guides blur/cut decisions |
+| **YOLOv8 (`yolov8n.pt`)** | Object detector | Object/entity detection in vision runs and experiments | Adds object/context signals alongside scene and explicit-content checks |
+
+---
 
 ## Architecture & Pipeline
 
